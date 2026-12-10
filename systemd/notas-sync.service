@@ -1,0 +1,12 @@
+# Modelo: scripts/instalar.sh troca @PROJETO@ e copia para
+# ~/.config/systemd/user/.
+[Unit]
+Description=Notas — cópia da pasta para o Google Drive
+
+[Service]
+Type=oneshot
+EnvironmentFile=-%E/notas/notas.env
+ExecStart="@PROJETO@/scripts/sincronizar.sh"
+# 3 = Drive ainda não conectado: não é falha do serviço. As outras saídas
+# (1 falhou, 4 pasta sem a marca, 5 apagaria demais) aparecem como falha.
+SuccessExitStatus=3

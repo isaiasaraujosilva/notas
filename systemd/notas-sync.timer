@@ -1,0 +1,10 @@
+[Unit]
+Description=Notas — cópia para o Google Drive a cada 15 minutos
+
+[Timer]
+OnStartupSec=2min
+OnUnitActiveSec=15min
+Unit=notas-sync.service
+
+[Install]
+WantedBy=timers.target

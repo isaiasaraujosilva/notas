@@ -1,0 +1,15 @@
+# Modelo: scripts/instalar.sh troca @PROJETO@ e @BUN@ e copia para
+# ~/.config/systemd/user/.
+[Unit]
+Description=Notas — servidor local dos cadernos em Markdown
+
+[Service]
+Type=simple
+EnvironmentFile=-%E/notas/notas.env
+WorkingDirectory=@PROJETO@
+ExecStart="@BUN@" "@PROJETO@/src/principal.ts"
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target
